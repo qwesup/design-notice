@@ -15,10 +15,6 @@
  ],
  "sources": [
   {
-   "name": "서울특별시 고시공고",
-   "url": "https://www.seoul.go.kr/news/news_notice.do"
-  },
-  {
    "name": "경기도 고시공고",
    "url": "https://www.gg.go.kr/bbs/board.do?bsIdx=469&menuId=1547&page={page}"
   },

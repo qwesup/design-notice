@@ -8,7 +8,7 @@ UA = "NoticeMonitor/1.0 (personal daily check)"
 # 자동 수집을 제한하는 사이트: 화면에서 바로가기로만 제공
 MANUAL = [("하이브레인넷","https://www.hibrain.net/research/researches/34/recruitments/425/recruits?keyword=%EB%94%94%EC%9E%90%EC%9D%B8&listType=ING"),
  ("평가의 신","https://pyeongga.com/jobs"),("위원투","https://www.wewanto.com/?sortBy=CreatedTime&filterId=21&sltFilterTab=2"),
- ("지원콕","https://jiwonkok.com/?field=%EB%AC%B8%ED%99%94"),("나라장터","https://www.g2b.go.kr/"),
+ ("지원콕","https://jiwonkok.com/?field=%EB%AC%B8%ED%99%94"),("나라장터","https://www.g2b.go.kr/"),("서울시 고시공고","https://www.seoul.go.kr/news/news_notice.do"),
  ("서울디자인재단 입찰","https://seouldesign.or.kr/?menuno=18&cateno=132"),("서울디자인재단 공지","https://seouldesign.or.kr/?menuno=17&cateno=131"),
  ("공예디자인진흥원","https://kcdf.or.kr/"),("LH","https://www.lh.or.kr/")]
 robots = {}
