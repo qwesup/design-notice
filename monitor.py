@@ -8,7 +8,9 @@ UA = "NoticeMonitor/1.0 (personal daily check)"
 # 자동 수집을 제한하는 사이트: 화면에서 바로가기로만 제공
 MANUAL = [("하이브레인넷","https://www.hibrain.net/research/researches/34/recruitments/425/recruits?keyword=%EB%94%94%EC%9E%90%EC%9D%B8&listType=ING"),
  ("평가의 신","https://pyeongga.com/jobs"),("위원투","https://www.wewanto.com/?sortBy=CreatedTime&filterId=21&sltFilterTab=2"),
- ("지원콕","https://jiwonkok.com/?field=%EB%AC%B8%ED%99%94"),("나라장터","https://www.g2b.go.kr/")]
+ ("지원콕","https://jiwonkok.com/?field=%EB%AC%B8%ED%99%94"),("나라장터","https://www.g2b.go.kr/"),
+ ("서울디자인재단 입찰","https://seouldesign.or.kr/?menuno=18&cateno=132"),("서울디자인재단 공지","https://seouldesign.or.kr/?menuno=17&cateno=131"),
+ ("공예디자인진흥원","https://kcdf.or.kr/"),("LH","https://www.lh.or.kr/")]
 robots = {}
 
 def get(url):
@@ -66,7 +68,9 @@ def main():
     status, today = [], str(dt.date.today())
     for src in cfg["sources"]:
         try:
-            found = [(h,t) for h,t in links(text(*get(src["url"]))) if re.search("평가위원|심사위원", t)]
+            u = src["url"]
+            urls = [u.replace("{page}", str(n)) for n in range(1, 6)] if "{page}" in u else [u]
+            found = [(h,t) for x in urls for h,t in links(text(*get(x))) if re.search("평가위원|심사위원", t)]
             added = 0
             for href, title in found:
                 if href.startswith(("#","javascript")): continue
@@ -83,7 +87,7 @@ def main():
                     posted="%s-%02d-%02d" % (d[1], int(d[2]), int(d[3])) if d else "",
                     files=attach(url, page, B/"files"/key))
                 added += 1
-            note = f"정상, 신규 {added}건" if found else "평가위원 링크를 찾지 못함 (주소 확인 필요)"
+            note = f"정상, 신규 {added}건" if found else "평가위원 링크 0건 (해당 글이 없거나 읽지 못함)"
         except Exception as e: note = f"실패: {e}"
         status.append((src["name"], note)); print(src["name"], note)
     db.write_text(json.dumps(items, ensure_ascii=False, indent=1), "utf-8")
